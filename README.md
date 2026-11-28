@@ -1,10 +1,4 @@
-# portsync-smart-port-platform
-AI-powered Smart Digital Twin and Port Resource Management Platform
-
-
 # PortSync — Smart Digital Twin and Intelligent Resource Platform
-
-**NavUtkarsh × Leo Hackathon 2026 | Problem Statement 02**
 
 PortSync is a student prototype for coordinating a simulated GOES port from ship arrival to rail/road dispatch. It combines an operations dashboard, explainable resource recommendations, a simple digital-twin view, container tracking and what-if simulation.
 
