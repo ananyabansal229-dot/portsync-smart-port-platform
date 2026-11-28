@@ -1,0 +1,303 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PortSync | Smart Port Operations</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">P</span>
+      <div>
+        <strong>PortSync</strong>
+        <small>SMART PORT OPERATIONS</small>
+      </div>
+    </div>
+
+    <div class="top-status">
+      <span class="live-dot"></span>
+      DEMO ENVIRONMENT
+      <span class="pill">SIMULATED DATA</span>
+    </div>
+  </header>
+
+  <main class="page-wrap">
+
+    <section class="welcome-row">
+      <div>
+        <p class="eyebrow">PORT COMMAND CENTER / OVERVIEW</p>
+        <h1>Port Operations Dashboard</h1>
+        <p class="muted">
+          A unified view from vessel arrival to rail and road dispatch.
+        </p>
+      </div>
+
+      <div class="date-chip">
+        PORTSYNC · HACKATHON MVP
+      </div>
+    </section>
+
+    <section class="kpi-grid">
+
+      <article class="kpi">
+        <span>Ships in system</span>
+        <strong id="kpiShips">04</strong>
+        <small>Scheduled / approaching</small>
+      </article>
+
+      <article class="kpi">
+        <span>Berths occupied</span>
+        <strong id="kpiBerths">02 / 04</strong>
+        <small>Simulated berth status</small>
+      </article>
+
+      <article class="kpi">
+        <span>Available equipment</span>
+        <strong id="kpiEquipment">06</strong>
+        <small>Cranes and trucks</small>
+      </article>
+
+      <article class="kpi">
+        <span>Containers tracked</span>
+        <strong id="kpiContainers">128</strong>
+        <small>Demo lifecycle records</small>
+      </article>
+
+    </section>
+
+    <section class="content-grid">
+
+      <article class="panel ship-panel">
+
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">VESSEL MANAGEMENT</p>
+            <h2>Incoming ships</h2>
+          </div>
+
+          <span class="tag">4 RECORDS</span>
+        </div>
+
+        <div class="table-scroll">
+          <table>
+
+            <thead>
+              <tr>
+                <th>Vessel</th>
+                <th>ETA</th>
+                <th>Priority</th>
+                <th>Cargo</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+
+            <tbody id="shipRows"></tbody>
+
+          </table>
+        </div>
+
+      </article>
+
+      <article class="panel allocation-panel">
+
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">DECISION SUPPORT</p>
+            <h2>Smart resource allocation</h2>
+          </div>
+
+          <span class="tag accent">OPTIMIZER</span>
+        </div>
+
+        <label for="shipSelect">Select incoming ship</label>
+
+        <select id="shipSelect"></select>
+
+        <label class="toggle-row">
+          <input id="whatIfToggle" type="checkbox" />
+
+          <span>
+            <b>What-if disruption</b>
+            <small>
+              Temporarily close Berth B2 and mark Truck T1 unavailable.
+            </small>
+          </span>
+        </label>
+
+        <button id="allocateBtn" class="primary-btn">
+          Recommend resources <span>→</span>
+        </button>
+
+        <div id="allocationResult" class="result-box">
+
+          <p class="muted">
+            Choose a ship and run the recommendation to see the suggested berth, crane, truck and driver.
+          </p>
+
+        </div>
+
+      </article>
+
+    </section>
+
+    <section class="content-grid lower-grid">
+
+      <article class="panel twin-panel">
+
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">LIVE VIRTUAL REPLICA</p>
+            <h2>Port digital twin</h2>
+          </div>
+
+          <span class="live-label">
+            <span class="live-dot"></span>
+            DEMO LIVE
+          </span>
+        </div>
+
+        <div class="twin-canvas">
+
+          <div class="sea-label">
+            APPROACH CHANNEL
+          </div>
+
+          <div class="ship-icon">
+            🚢
+            <small>VESSEL</small>
+          </div>
+
+          <div class="berth-row">
+
+            <div class="berth occupied" id="berthB1">
+              BERTH B1
+              <small>OCCUPIED</small>
+            </div>
+
+            <div class="berth available" id="berthB2">
+              BERTH B2
+              <small>AVAILABLE</small>
+            </div>
+
+            <div class="berth available" id="berthB3">
+              BERTH B3
+              <small>AVAILABLE</small>
+            </div>
+
+          </div>
+
+          <div class="yard-row">
+
+            <div class="yard-block">
+              📦 CONTAINER YARD
+            </div>
+
+            <div class="yard-block">
+              🏗️ CRANE ZONE
+            </div>
+
+            <div class="yard-block">
+              🚚 TRUCK GATE
+            </div>
+
+          </div>
+
+          <div class="rail-line">
+            RAIL / ROAD DISPATCH CORRIDOR
+          </div>
+
+        </div>
+
+        <p class="tiny muted">
+          Schematic visualization for the prototype; not a navigational or geographic map.
+        </p>
+
+      </article>
+
+      <article class="panel tracking-panel">
+
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">CARGO VISIBILITY</p>
+            <h2>Container tracking</h2>
+          </div>
+
+          <span class="tag">LIFECYCLE</span>
+        </div>
+
+        <label for="containerSearch">
+          Container ID
+        </label>
+
+        <div class="search-row">
+
+          <input
+            id="containerSearch"
+            placeholder="e.g. CONT-1001"
+          />
+
+          <button id="trackBtn" class="secondary-btn">
+            Track
+          </button>
+
+        </div>
+
+        <div id="trackingResult" class="tracking-result">
+
+          <p class="muted">
+            Search a demo container to view its current stage and yard location.
+          </p>
+
+        </div>
+
+        <div class="lifecycle">
+
+          <span class="done">Waiting</span>
+          <i></i>
+          <span>Allocated</span>
+          <i></i>
+          <span>Loading</span>
+          <i></i>
+          <span>Transit</span>
+
+        </div>
+
+      </article>
+
+    </section>
+
+    <section class="panel activity-panel">
+
+      <div class="panel-heading">
+
+        <div>
+          <p class="eyebrow">SYSTEM EVENTS</p>
+          <h2>Operations activity</h2>
+        </div>
+
+        <button id="resetBtn" class="text-btn">
+          Reset demo
+        </button>
+
+      </div>
+
+      <ul id="activityList" class="activity-list"></ul>
+
+    </section>
+
+    <footer>
+      PortSync · NavUtkarsh × Leo Hackathon 2026 ·
+      Prototype uses simulated operational data.
+    </footer>
+
+  </main>
+
+  <script src="app.js"></script>
+
+</body>
+</html>
